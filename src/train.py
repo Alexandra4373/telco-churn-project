@@ -80,7 +80,11 @@ def main():
         mlflow.log_param("class_weight", "balanced")
         mlflow.log_param("random_state", 42)
         mlflow.log_metrics(metrics)
-        mlflow.sklearn.log_model(model, "model")
+        mlflow.sklearn.log_model(
+        model,
+        name="model",
+        skops_trusted_types=["numpy.dtype"]
+)
 
         Path("models").mkdir(exist_ok=True)
         joblib.dump(model, MODEL_PATH)
