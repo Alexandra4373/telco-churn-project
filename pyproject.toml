@@ -1,0 +1,32 @@
+[project]
+name = "telco-churn-project"
+version = "0.1.0"
+description = "Telco customer churn prediction project"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas",
+    "numpy",
+    "scikit-learn",
+    "matplotlib",
+    "seaborn",
+    "jupyter",
+    "joblib",
+    "mlflow",
+    "fastapi",
+    "uvicorn[standard]",
+    "pydantic",
+    "pytest",
+    "httpx",
+    "streamlit"
+]
+
+[dependency-groups]
+dev = [
+    "ruff",
+    "pytest"
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["test"]
