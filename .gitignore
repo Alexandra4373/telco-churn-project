@@ -6,4 +6,5 @@ __pycache__/
 mlruns/
 mlflow.db
 data/*.csv
+!data/telco_churn.csv
 .vscode/
