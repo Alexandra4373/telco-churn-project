@@ -1,4 +1,5 @@
 from fastapi.testclient import TestClient
+
 from src.api import app
 
 client = TestClient(app)
@@ -30,7 +31,7 @@ def test_prediction():
         "PaperlessBilling": "Yes",
         "PaymentMethod": "Electronic check",
         "MonthlyCharges": 29.85,
-        "TotalCharges": 29.85
+        "TotalCharges": 29.85,
     }
 
     response = client.post("/predict", json=customer)

@@ -5,11 +5,16 @@ import joblib
 import mlflow
 import mlflow.sklearn
 import pandas as pd
-
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score, roc_auc_score
+from sklearn.metrics import (
+    accuracy_score,
+    f1_score,
+    precision_score,
+    recall_score,
+    roc_auc_score,
+)
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
@@ -41,25 +46,30 @@ def main():
         X, y, test_size=0.20, random_state=42, stratify=y
     )
 
-    numeric_pipeline = Pipeline([
-        ("imputer", SimpleImputer(strategy="median")),
-        ("scaler", StandardScaler())
-    ])
+    numeric_pipeline = Pipeline(
+        [("imputer", SimpleImputer(strategy="median")), ("scaler", StandardScaler())]
+    )
 
-    categorical_pipeline = Pipeline([
-        ("imputer", SimpleImputer(strategy="most_frequent")),
-        ("onehot", OneHotEncoder(handle_unknown="ignore"))
-    ])
+    categorical_pipeline = Pipeline(
+        [
+            ("imputer", SimpleImputer(strategy="most_frequent")),
+            ("onehot", OneHotEncoder(handle_unknown="ignore")),
+        ]
+    )
 
-    preprocessor = ColumnTransformer([
-        ("numeric", numeric_pipeline, numeric_features),
-        ("categorical", categorical_pipeline, categorical_features)
-    ])
+    preprocessor = ColumnTransformer(
+        [
+            ("numeric", numeric_pipeline, numeric_features),
+            ("categorical", categorical_pipeline, categorical_features),
+        ]
+    )
 
-    model = Pipeline([
-        ("preprocessor", preprocessor),
-        ("model", LogisticRegression(max_iter=1000, class_weight="balanced"))
-    ])
+    model = Pipeline(
+        [
+            ("preprocessor", preprocessor),
+            ("model", LogisticRegression(max_iter=1000, class_weight="balanced")),
+        ]
+    )
 
     mlflow.set_experiment("telco-customer-churn")
 
@@ -81,16 +91,16 @@ def main():
         mlflow.log_param("random_state", 42)
         mlflow.log_metrics(metrics)
         mlflow.sklearn.log_model(
-        model,
-        name="model",
-        skops_trusted_types=["numpy.dtype"]
-)
+            model, name="model", skops_trusted_types=["numpy.dtype"]
+        )
 
         Path("models").mkdir(exist_ok=True)
         joblib.dump(model, MODEL_PATH)
 
         with open("models/metadata.json", "w") as file:
-            json.dump({"threshold": 0.5, "features": X.columns.tolist()}, file, indent=2)
+            json.dump(
+                {"threshold": 0.5, "features": X.columns.tolist()}, file, indent=2
+            )
 
         print(metrics)
         print(f"Saved model to {MODEL_PATH}")
