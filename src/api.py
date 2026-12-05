@@ -47,5 +47,5 @@ def predict(customer: Customer):
     return {
         "churn_prediction": "Yes" if prediction == 1 else "No",
         "churn_probability": round(probability, 4),
-        "threshold": 0.50
+        "threshold": 0.50,
     }
